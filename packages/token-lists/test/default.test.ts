@@ -2,6 +2,7 @@
 import Ajv from "ajv";
 import fs from "fs";
 import path from "path";
+import { chunk } from "lodash";
 import { getAddress } from "@ethersproject/address";
 import { schema } from "@uniswap/token-lists";
 import currentPancakeswapDefaultList from "../lists/pancakeswap-default.json";
@@ -13,7 +14,8 @@ import currentCmcList from "../lists/cmc.json";
 import currentPancakeswapMiniList from "../lists/pancakeswap-mini.json";
 import currentPancakeswapMiniExtendedList from "../lists/pancakeswap-mini-extended.json";
 import { buildList, VersionBump } from "../src/buildList";
-import getTokenChainData from "../src/utils/getTokensChainData";
+import multicall from "../src/utils/multicall";
+import erc20 from "../src/utils/abi/erc20.json";
 
 const currentLists = {
   "pancakeswap-default": currentPancakeswapDefaultList,
@@ -24,6 +26,17 @@ const currentLists = {
   cmc: currentCmcList,
   "pancakeswap-mini": currentPancakeswapMiniList,
   "pancakeswap-mini-extended": currentPancakeswapMiniExtendedList,
+};
+
+// These legacy third-party entries still ship in the lists, but their contracts revert on decimals().
+const legacyUnavailableDecimals = [
+  "0x18aCf236eB40c0d4824Fb8f2582EBbEcD325Ef6a", // OKS
+  "0x8Ea2f890CB86DFb0E376137451c6fD982AFefc15", // AU
+  "0x162C2332e92BE409254AC7c59aD559C16a3f506E", // DNFT
+];
+const unavailableDecimals = {
+  coingecko: legacyUnavailableDecimals,
+  cmc: [...legacyUnavailableDecimals, "0x3Dde01a467f99E58f996de835058C767A3edd2AC"], // KBD
 };
 
 const ajv = new Ajv({ allErrors: true, format: "full" });
@@ -178,16 +191,18 @@ describe.each([
     }
   });
 
-  it("all tokens have correct decimals", async () => {
-    const addressArray = defaultTokenList.tokens.map((token) => token.address);
-    const tokensChainData = await getTokenChainData("test", addressArray);
-    for (const token of defaultTokenList.tokens) {
-      const realDecimals = tokensChainData.find(
-        (t) => t.address.toLowerCase() === token.address.toLowerCase()
-      )?.decimals;
-      expect(token.decimals).toBeGreaterThanOrEqual(0);
-      expect(token.decimals).toBeLessThanOrEqual(18);
-      expect(token.decimals).toEqual(realDecimals);
+  it("validates token decimals against BNB Chain", async () => {
+    for (const tokens of chunk(defaultTokenList.tokens, 200)) {
+      const calls = tokens.map(({ address }) => ({ address, name: "decimals" }));
+      // eslint-disable-next-line no-await-in-loop
+      const results = await multicall<([number] | null)[]>(erc20, calls, { requireSuccess: false });
+
+      tokens.forEach(({ address, decimals }, index) => {
+        expect(decimals).toBeGreaterThanOrEqual(0);
+        expect(decimals).toBeLessThanOrEqual(18);
+        const expectedDecimals = unavailableDecimals[listName]?.includes(address) ? null : decimals;
+        expect({ address, decimals: results[index]?.[0] ?? null }).toEqual({ address, decimals: expectedDecimals });
+      });
     }
   });
 
