@@ -165,7 +165,7 @@ export const socials = [
   {
     label: "Discord",
     icon: "Discord",
-    href: "https://discord.gg/pancakeswap",
+    href: "https://discord.gg/Pancakefi",
   },
 ];
 
