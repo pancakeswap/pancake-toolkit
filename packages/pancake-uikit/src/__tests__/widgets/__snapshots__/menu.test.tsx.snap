@@ -2432,7 +2432,7 @@ exports[`renders correctly 1`] = `
                 aria-label="Twitter"
                 class="c69 c62"
                 color="primary"
-                href="https://twitter.com/pancakeswap"
+                href="https://x.com/PancakeFi"
                 rel="noreferrer noopener"
                 target="_blank"
               >
@@ -2471,7 +2471,7 @@ exports[`renders correctly 1`] = `
                     aria-label="English"
                     class="c29 c62"
                     color="textSubtle"
-                    href="https://t.me/pancakeswap"
+                    href="https://t.me/Pancake_Fi"
                     rel="noreferrer noopener"
                     target="_blank"
                   >
@@ -2481,7 +2481,7 @@ exports[`renders correctly 1`] = `
                     aria-label="Bahasa Indonesia"
                     class="c29 c62"
                     color="textSubtle"
-                    href="https://t.me/PancakeSwapIndonesia"
+                    href="https://t.me/PancakeID"
                     rel="noreferrer noopener"
                     target="_blank"
                   >
@@ -2491,7 +2491,7 @@ exports[`renders correctly 1`] = `
                     aria-label="中文"
                     class="c29 c62"
                     color="textSubtle"
-                    href="https://t.me/PancakeSwap_CN"
+                    href="https://t.me/Pancake_CN"
                     rel="noreferrer noopener"
                     target="_blank"
                   >
@@ -2501,7 +2501,7 @@ exports[`renders correctly 1`] = `
                     aria-label="Tiếng Việt"
                     class="c29 c62"
                     color="textSubtle"
-                    href="https://t.me/PancakeSwapVN"
+                    href="https://t.me/Pancake_VN"
                     rel="noreferrer noopener"
                     target="_blank"
                   >
@@ -2551,7 +2551,7 @@ exports[`renders correctly 1`] = `
                     aria-label="Español"
                     class="c29 c62"
                     color="textSubtle"
-                    href="https://t.me/PancakeswapEs"
+                    href="https://t.me/PancakeEspanol"
                     rel="noreferrer noopener"
                     target="_blank"
                   >
@@ -2561,7 +2561,7 @@ exports[`renders correctly 1`] = `
                     aria-label="日本語"
                     class="c29 c62"
                     color="textSubtle"
-                    href="https://t.me/pancakeswapjp"
+                    href="https://t.me/PancakeJP"
                     rel="noreferrer noopener"
                     target="_blank"
                   >
@@ -2611,7 +2611,7 @@ exports[`renders correctly 1`] = `
                     aria-label="Announcements"
                     class="c29 c62"
                     color="textSubtle"
-                    href="https://t.me/PancakeSwapAnn"
+                    href="https://t.me/PancakeAnn"
                     rel="noreferrer noopener"
                     target="_blank"
                   >
